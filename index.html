@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="El mejor menudo de la ciudad. Tradición, sabor y cura para el alma cada domingo.">
+    <title>El Sabor del Domingo | Menudo Tradicional</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        gray: {
+                            50:  '#f9fafb',
+                            100: '#f3f4f6',
+                            200: '#e5e7eb',
+                            300: '#d1d5db',
+                            400: '#9ca3af',
+                            500: '#6b7280',
+                            600: '#4b5563',
+                            700: '#262626',
+                            800: '#121212',
+                            900: '#000000', 
+                        },
+                        brand: {
+                            50: '#fff1f2',
+                            100: '#ffe4e6',
+                            500: '#f43f5e',
+                            600: '#e11d48',
+                            700: '#be123c',
+                            900: '#881337',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .theme-transition { transition: background-color 0.3s ease, color 0.3s ease; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-gray-100 theme-transition">
+
+    <nav class="fixed w-full z-50 bg-white/90 dark:bg-black/90 backdrop-blur-md border-b border-gray-200 dark:border-gray-800 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex-shrink-0 flex items-center gap-2">
+                    <i data-lucide="soup" class="h-8 w-8 text-brand-600"></i>
+                    <span class="font-bold text-xl tracking-tight">El Sabor del Domingo</span>
+                </div>
+                
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#inicio" class="hover:text-brand-600 dark:hover:text-brand-500 px-3 py-2 rounded-md font-medium transition" data-i18n="nav_home">Inicio</a>
+                        <a href="#menu" class="hover:text-brand-600 dark:hover:text-brand-500 px-3 py-2 rounded-md font-medium transition" data-i18n="nav_menu">Nuestro Menú</a>
+                        <a href="#nosotros" class="hover:text-brand-600 dark:hover:text-brand-500 px-3 py-2 rounded-md font-medium transition" data-i18n="nav_about">Nosotros</a>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <button id="theme-toggle" aria-label="Cambiar tema" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-brand-500 transition">
+                        <i data-lucide="moon" class="hidden dark:block h-5 w-5"></i>
+                        <i data-lucide="sun" class="block dark:hidden h-5 w-5"></i>
+                    </button>
+
+                    <button id="lang-toggle" class="flex items-center gap-1 px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition font-bold text-sm text-gray-700 dark:text-gray-200">
+                        <i data-lucide="languages" class="w-4 h-4"></i>
+                        <span id="lang-text">ES</span>
+                    </button>
+
+                    <a href="https://wa.me/1234567890" class="hidden md:flex bg-brand-600 hover:bg-brand-700 text-white px-4 py-2 rounded-lg font-semibold transition shadow-lg shadow-brand-500/30 items-center gap-2 focus:ring-4 focus:ring-brand-500/50">
+                        <i data-lucide="phone" class="h-4 w-4"></i> <span data-i18n="btn_order">Pedir Ahora</span>
+                    </a>
+
+                    <div class="-mr-2 flex md:hidden">
+                        <button id="mobile-menu-btn" aria-expanded="false" class="inline-flex items-center justify-center p-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                            <i data-lucide="menu" class="h-6 w-6"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-gray-900 border-t dark:border-gray-800">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#inicio" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-gray-100 dark:hover:bg-gray-800" data-i18n="nav_home">Inicio</a>
+                <a href="#menu" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-gray-100 dark:hover:bg-gray-800" data-i18n="nav_menu">Menú</a>
+                <a href="#nosotros" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-gray-100 dark:hover:bg-gray-800" data-i18n="nav_about">Nosotros</a>
+                <a href="https://wa.me/1234567890" class="block w-full text-center mt-4 bg-brand-600 text-white px-3 py-3 rounded-lg font-bold" data-i18n="btn_order">¡Haz tu pedido!</a>
+            </div>
+        </div>
+    </nav>
+
+    <header id="inicio" class="relative pt-24 pb-16 lg:pt-32 lg:pb-24 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center">
+                <span class="inline-block py-1 px-3 rounded-full bg-brand-100 text-brand-700 dark:bg-brand-900 dark:text-brand-100 text-sm font-semibold mb-4" data-i18n="nav_available">
+                    🔥 Disponible todos los domingos desde las 7:00 AM
+                </span>
+                <h1 class="text-4xl tracking-tight font-extrabold text-gray-900 dark:text-white sm:text-6xl mb-6">
+                    <span data-i18n="hero_title">El remedio para el alma</span> <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-500 to-orange-500" data-i18n="hero_subtitle">
+                        (y para la cruda)
+                    </span>
+                </h1>
+                <p class="mt-4 max-w-2xl mx-auto text-xl text-gray-600 dark:text-gray-300" data-i18n="hero_desc">
+                    Menudo 100% casero, hecho con granos seleccionados, pata, y nuestra receta secreta de chiles rojos. El sabor que te regresa a la vida.
+                </p>
+                <div class="mt-8 flex justify-center gap-4">
+                    <a href="#menu" class="px-8 py-3 border border-transparent text-base font-medium rounded-xl text-white bg-brand-600 hover:bg-brand-700 md:py-4 md:text-lg shadow-xl shadow-brand-500/20 transition transform hover:-translate-y-1" data-i18n="cta_prices">
+                        Ver Precios
+                    </a>
+                    <a href="#nosotros" class="px-8 py-3 border border-gray-300 dark:border-gray-600 text-base font-medium rounded-xl text-gray-700 dark:text-gray-200 bg-white dark:bg-gray-800 hover:bg-gray-50 dark:hover:bg-gray-700 md:py-4 md:text-lg transition" data-i18n="cta_location">
+                        ¿Dónde estamos?
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="absolute top-0 left-1/2 transform -translate-x-1/2 w-full h-full z-0 opacity-10 pointer-events-none">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="w-full h-full fill-brand-500">
+                <circle cx="50" cy="-20" r="50" />
+            </svg>
+        </div>
+    </header>
+
+    <section class="py-12 bg-white dark:bg-gray-800 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <div class="p-6 rounded-2xl bg-gray-50 dark:bg-gray-700/50">
+                    <div class="mx-auto w-12 h-12 bg-brand-100 dark:bg-brand-900 text-brand-600 dark:text-brand-300 rounded-full flex items-center justify-center mb-4">
+                        <i data-lucide="flame" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2" data-i18n="feature_hot">Siempre Caliente</h3>
+                    <p class="text-gray-600 dark:text-gray-400" data-i18n="feature_msg1">Servido a la temperatura perfecta para disfrutar con su limoncito.</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-gray-50 dark:bg-gray-700/50">
+                    <div class="mx-auto w-12 h-12 bg-brand-100 dark:bg-brand-900 text-brand-600 dark:text-brand-300 rounded-full flex items-center justify-center mb-4">
+                        <i data-lucide="wheat" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2" data-i18n="feature_bread">Bolillo Recién Horneado</h3>
+                    <p class="text-gray-600 dark:text-gray-400" data-i18n="feature_msg2">Incluimos bolillo crujiente o tortillas hechas a mano en cada orden.</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-gray-50 dark:bg-gray-700/50">
+                    <div class="mx-auto w-12 h-12 bg-brand-100 dark:bg-brand-900 text-brand-600 dark:text-brand-300 rounded-full flex items-center justify-center mb-4">
+                        <i data-lucide="heart" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2" data-i18n="feature_clean">Limpieza Total</h3>
+                    <p class="text-gray-600 dark:text-gray-400" data-i18n="feature_msg3">Lavamos y preparamos la pancita con los estándares más altos de higiene.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-extrabold text-gray-900 dark:text-white" data-i18n="menu_title">Nuestro Menú</h2>
+                <p class="mt-4 text-gray-600 dark:text-gray-400" data-i18n="menu_subtitle">Sencillo, delicioso y directo al grano.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-100 dark:border-gray-700 overflow-hidden hover:shadow-2xl transition duration-300">
+                    <div class="p-8">
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white" data-i18n="item_small">Plato Chico</h3>
+                        <p class="mt-2 text-gray-500 dark:text-gray-400" data-i18n="light_snack">Para el antojo ligero.</p>
+                        <div class="my-6">
+                            <span class="text-4xl font-extrabold text-brand-600">$80</span>
+                            <span class="text-gray-500">MXN</span>
+                        </div>
+                        <ul class="space-y-3 mb-6 text-gray-600 dark:text-gray-300">
+                            <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 text-green-500 mr-2"></i> 1/2 Litro</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 text-green-500 mr-2"></i> 1 Bolillo</li>
+                        </ul>
+                        <a href="https://wa.me/1234567890?text=Hola,%20quiero%20un%20menudo%20chico" class="block w-full py-3 px-4 bg-gray-100 dark:bg-gray-700 hover:bg-brand-600 hover:text-white dark:hover:bg-brand-600 text-center rounded-lg font-semibold transition" data-i18n="btn_order">
+                            Pedir Chico
+                        </a>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl border-2 border-brand-500 transform md:-translate-y-4 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-brand-500 text-white text-xs font-bold px-3 py-1 rounded-bl-lg">TOP</div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold text-gray-900 dark:text-white" data-i18n="item_large">Litro Completo</h3>
+                        <p class="mt-2 text-gray-500 dark:text-gray-400" data-i18n="med_snack">Para el hambre de verdad.</p>
+                        <div class="my-6">
+                            <span class="text-5xl font-extrabold text-brand-600">$140</span>
+                            <span class="text-gray-500">MXN</span>
+                        </div>
+                        <ul class="space-y-3 mb-6 text-gray-600 dark:text-gray-300">
+                            <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 text-green-500 mr-2"></i> 1 Litro</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 text-green-500 mr-2"></i> 2 Bolillos o Tortillas</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 text-green-500 mr-2"></i> Refresco</li>
+                        </ul>
+                        <a href="https://wa.me/1234567890?text=Hola,%20quiero%20un%20litro%20de%20menudo" class="block w-full py-3 px-4 bg-brand-600 hover:bg-brand-700 text-white text-center rounded-lg font-bold shadow-lg shadow-brand-500/40 transition" data-i18n="btn_order">
+                            Pedir Litro
+                        </a>
+                    </div>
+                </div>
+
+                <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-100 dark:border-gray-700 overflow-hidden hover:shadow-2xl transition duration-300">
+                    <div class="p-8">
+                        <h3 class="text-xl font-bold text-gray-900 dark:text-white">Combo Familiar</h3>
+                        <p class="mt-2 text-gray-500 dark:text-gray-400" data-i18n="full_snack">Para compartir en casa.</p>
+                        <div class="my-6">
+                            <span class="text-4xl font-extrabold text-brand-600">$380</span>
+                            <span class="text-gray-500">MXN</span>
+                        </div>
+                        <ul class="space-y-3 mb-6 text-gray-600 dark:text-gray-300">
+                            <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 text-green-500 mr-2"></i> 3 Litros</li>
+                            <li class="flex items-center"><i data-lucide="check" class="w-5 h-5 text-green-500 mr-2"></i> Bolsa de Bolillos</li>
+                        </ul>
+                        <a href="https://wa.me/1234567890?text=Hola,%20me%20interesa%20el%20combo%20familiar" class="block w-full py-3 px-4 bg-gray-100 dark:bg-gray-700 hover:bg-brand-600 hover:text-white dark:hover:bg-brand-600 text-center rounded-lg font-semibold transition" data-i18n="btn_order">
+                            Pedir Combo
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="nosotros" class="py-16 bg-gray-50 dark:bg-gray-800/50">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold text-gray-900 dark:text-white mb-8" data-i18n="order_time">Haz tu pedido con tiempo</h2>
+            <div class="bg-white dark:bg-gray-900 p-8 rounded-2xl shadow-lg flex flex-col md:flex-row items-center justify-between gap-8">
+                <div class="text-left space-y-4">
+                    <div class="flex items-start gap-3">
+                        <i data-lucide="map-pin" class="w-6 h-6 text-brand-500 shrink-0 mt-1"></i>
+                        <div>
+                            <p class="font-bold dark:text-white" data-i18n="cta_location">Ubicación</p>
+                            <p class="text-gray-600 dark:text-gray-400">Calle del Sabor #123, Col. Centro</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="w-full md:w-auto">
+                    <a href="https://wa.me/1234567890" class="flex items-center justify-center gap-2 w-full md:w-auto px-8 py-4 bg-green-600 hover:bg-green-700 text-white rounded-xl font-bold text-lg shadow-lg shadow-green-500/30 transition transform hover:scale-105">
+                        <i data-lucide="message-circle" class="w-6 h-6"></i>
+                        WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-white dark:bg-gray-900 py-8 border-t border-gray-200 dark:border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-2">
+                <i data-lucide="soup" class="h-6 w-6 text-brand-600"></i>
+                <span class="font-bold text-gray-900 dark:text-white">El Sabor del Domingo</span>
+            </div>
+            <p class="text-gray-500 text-sm" data-i18n="footer">© 2025 Hecho con amor y mucho picante.</p>
+        </div>
+    </footer>
+    
+    <a href="https://wa.me/1234567890?text=Hola,%20vi%20su%20página%20web%20y%20quiero%20información" 
+       target="_blank"
+       class="fixed bottom-6 right-6 z-50 flex items-center justify-center w-16 h-16 bg-green-500 hover:bg-green-600 text-white rounded-full shadow-lg shadow-green-500/40 transition-all duration-300 transform hover:scale-110 focus:outline-none focus:ring-4 focus:ring-green-500/50 group"
+       aria-label="Contactar por WhatsApp">
+        
+        <i data-lucide="message-circle" class="w-8 h-8 fill-current"></i>
+        
+        <span class="absolute top-0 right-0 flex h-4 w-4">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-4 w-4 bg-red-500"></span>
+        </span>
+
+        <span class="absolute right-full mr-4 bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-200 px-3 py-1 rounded-lg text-sm font-bold shadow-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none hidden md:block border border-gray-100 dark:border-gray-700">
+            ¡Pide aquí!
+        </span>
+    </a>
+
+    <script>
+    // 1. Diccionario de Traducciones (Mismo del código anterior)
+    const translations = {
+        es: {
+            nav_home: "Inicio",
+            nav_menu: "Nuestro Menú",
+            nav_about: "Nosotros",
+            hero_title: "El remedio para el alma",
+            hero_subtitle: "(y para la cruda)",
+            hero_desc: "Menudo 100% casero, hecho con granos seleccionados y nuestra receta secreta.",
+            cta_prices: "Ver Precios",
+            cta_location: "¿Dónde estamos?",
+            feature_hot: "Siempre Caliente",
+            feature_bread: "Bolillo Recién Horneado",
+            feature_clean: "Limpieza Total",
+            menu_title: "Nuestro Menú",
+            item_small: "Plato Chico",
+            item_large: "Litro Completo",
+            btn_order: "Pedir Ahora",
+            nav_available: "Disponible todos los domingos desde las 7:00 AM",
+            feature_msg1: "Servido a la temperatura perfecta para disfrutar con su limoncito.",
+            feature_msg2: "Incluimos bolillo crujiente o tortillas hechas a mano en cada orden.",
+            feature_msg3: "Lavamos y preparamos la pancita con los estándares más altos de higiene.",
+            menu_subtitle: "Sencillo, delicioso y directo al grano.",
+            order_time: "Haz tu pedido con tiempo",
+            light_snack: "Para el antojo ligero.",
+            med_snack: "Para el hambre de verdad.",
+            full_snack: "Para compartir en casa.",
+            footer: "© 2025 Hecho con amor y mucho picante."
+        },
+        en: {
+            nav_home: "Home",
+            nav_menu: "Our Menu",
+            nav_about: "About Us",
+            hero_title: "The cure for the soul",
+            hero_subtitle: "(and the hangover)",
+            hero_desc: "100% homemade Menudo, made with selected grains and our secret red chili recipe.",
+            cta_prices: "Check Prices",
+            cta_location: "Find Us",
+            feature_hot: "Always Hot",
+            feature_bread: "Freshly Baked Bread",
+            feature_clean: "Totally Clean",
+            menu_title: "Our Menu",
+            item_small: "Small Bowl",
+            item_large: "Full Liter",
+            btn_order: "Order Now",
+            nav_available: "Available every Sunday from 7:00AM",
+            feature_msg1: "Served at the perfect temperature to enjoy with a squeeze of lemon.",
+            feature_msg2: "We include crispy bagels or handmade tortillas with every order.",
+            feature_msg3: "We wash and prepare the tripe according to the highest hygiene standards.",
+            menu_subtitle: "Simple, delicious, and to the point.",
+            order_time: "Place your order early.",
+            light_snack: "For a light snack.",
+            med_snack: "For real hunger.",
+            full_snack: "For sharing at home.",
+            footer: "© 2025 Made with love and plenty of spice."
+        }
+    };
+
+    // 2. Lógica de Cambio de Idioma
+    const langToggleBtn = document.getElementById('lang-toggle');
+    const langTextSpan = document.getElementById('lang-text');
+    let currentLang = localStorage.getItem('lang') || 'es';
+
+    function updateLanguage(lang) {
+        document.querySelectorAll('[data-i18n]').forEach(element => {
+            const key = element.getAttribute('data-i18n');
+            if (translations[lang][key]) {
+                element.textContent = translations[lang][key];
+            }
+        });
+        langTextSpan.textContent = lang === 'es' ? 'ES' : 'EN';
+        localStorage.setItem('lang', lang);
+    }
+    updateLanguage(currentLang);
+    langToggleBtn.addEventListener('click', () => {
+        currentLang = currentLang === 'es' ? 'en' : 'es';
+        updateLanguage(currentLang);
+    });
+
+    // 3. Inicialización General (Iconos y Dark Mode)
+    lucide.createIcons();
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const htmlElement = document.documentElement;
+
+    if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        htmlElement.classList.add('dark');
+    } else {
+        htmlElement.classList.remove('dark');
+    }
+
+    themeToggleBtn.addEventListener('click', () => {
+        if (htmlElement.classList.contains('dark')) {
+            htmlElement.classList.remove('dark');
+            localStorage.theme = 'light';
+        } else {
+            htmlElement.classList.add('dark');
+            localStorage.theme = 'dark';
+        }
+    });
+
+    // 4. Menú Móvil
+    const btn = document.getElementById('mobile-menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    btn.addEventListener('click', () => {
+        menu.classList.toggle('hidden');
+    });
+    menu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            menu.classList.add('hidden');
+        });
+    });
+    </script>
+
+</body>
+</html>
